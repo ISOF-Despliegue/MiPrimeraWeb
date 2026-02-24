@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cliente Web - Weather City API</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Vanilla HTML + CSS + JS</p>
+        <h1>Cliente para Weather City API</h1>
+        <p class="hero-copy">
+          Interfaz sencilla para consultar clima y administrar ciudades favoritas.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Configuracion</h2>
+        <div class="grid two-cols">
+          <label>
+            URL base de la API
+            <input
+              id="apiBaseUrl"
+              type="url"
+              value="http://localhost:3000"
+              placeholder="http://localhost:3000"
+            />
+          </label>
+          <div class="actions-row align-end">
+            <button id="healthBtn" type="button">Probar /health</button>
+            <button id="reloadCitiesBtn" type="button" class="secondary">
+              Recargar ciudades
+            </button>
+          </div>
+        </div>
+        <p class="hint">
+          Si ejecutas la API en modo <code>dev</code>, normalmente usa
+          <code>http://localhost:4000</code>.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Consultar clima</h2>
+        <form id="weatherForm" class="grid two-cols">
+          <label>
+            Ciudad
+            <input
+              id="weatherCity"
+              name="city"
+              type="text"
+              placeholder="Ej. Monterrey"
+              required
+            />
+          </label>
+          <div class="actions-row align-end">
+            <button type="submit">Buscar clima</button>
+          </div>
+        </form>
+
+        <article id="weatherResult" class="result-card is-empty">
+          <p>Sin consulta todavia.</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Registrar ciudad favorita</h2>
+        <form id="cityForm" class="grid two-cols">
+          <label>
+            Ciudad
+            <input
+              id="cityName"
+              name="city"
+              type="text"
+              placeholder="Ej. Guadalajara"
+              required
+            />
+          </label>
+
+          <label>
+            Apodo (nickname)
+            <input
+              id="cityNickname"
+              name="nickname"
+              type="text"
+              placeholder="Mi ciudad favorita"
+            />
+          </label>
+
+          <label class="checkbox">
+            <input id="cityIsActive" name="isActive" type="checkbox" checked />
+            Activa
+          </label>
+
+          <div class="actions-row align-end">
+            <button type="submit">Guardar ciudad</button>
+            <button id="fillFromWeatherBtn" type="button" class="secondary">
+              Usar ultima consulta
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-title-row">
+          <h2>Ciudades favoritas</h2>
+          <span id="citiesCount" class="badge">0</span>
+        </div>
+        <div id="citiesList" class="cities-list">
+          <p class="empty-list">Aun no hay ciudades registradas.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Mensajes</h2>
+        <pre id="statusBox" class="status-box">Listo.</pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
